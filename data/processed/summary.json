@@ -6,7 +6,7 @@
   "valid_fraction_of_city": 0.9007896721664036,
   "priority_land_km2": 40.8996,
   "zones": 10,
-  "correlation_ndvi_lst": -0.7683240622583791,
+  "correlation_ndvi_lst": -0.7683240622583793,
   "districts": [
     {
       "osm_id": 2133461,
@@ -14,7 +14,7 @@
       "total_pixels": 73624,
       "valid_pixels": 73168,
       "valid_fraction": 0.9938063674888623,
-      "mean_ndvi": 0.6517749095028209,
+      "mean_ndvi": 0.6517749095028211,
       "mean_lst_c": 32.15524237178905,
       "priority_km2": 4.9014
     },
@@ -24,7 +24,7 @@
       "total_pixels": 30387,
       "valid_pixels": 20240,
       "valid_fraction": 0.6660743080922763,
-      "mean_ndvi": 0.42844666082935795,
+      "mean_ndvi": 0.4284466608293579,
       "mean_lst_c": 35.679819087126496,
       "priority_km2": 5.5287
     },
@@ -35,7 +35,7 @@
       "valid_pixels": 99222,
       "valid_fraction": 0.8284240056106602,
       "mean_ndvi": 0.6807280731788782,
-      "mean_lst_c": 30.081180113996506,
+      "mean_lst_c": 30.081180113996513,
       "priority_km2": 3.888
     },
     {
@@ -45,7 +45,7 @@
       "valid_pixels": 42303,
       "valid_fraction": 0.9951773783758351,
       "mean_ndvi": 0.6123295806363562,
-      "mean_lst_c": 32.092059017115126,
+      "mean_lst_c": 32.09205901711512,
       "priority_km2": 4.7493
     },
     {
@@ -54,7 +54,7 @@
       "total_pixels": 22658,
       "valid_pixels": 20002,
       "valid_fraction": 0.882778709506576,
-      "mean_ndvi": 0.47942463872893787,
+      "mean_ndvi": 0.479424638728938,
       "mean_lst_c": 35.53636496368965,
       "priority_km2": 4.1112
     },
@@ -65,7 +65,7 @@
       "valid_pixels": 164913,
       "valid_fraction": 0.8441622260784103,
       "mean_ndvi": 0.6810376567422495,
-      "mean_lst_c": 31.687002077979674,
+      "mean_lst_c": 31.68700207797968,
       "priority_km2": 8.5005
     },
     {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -14,30 +15,31 @@ ROOT = Path(__file__).resolve().parents[1]
 BBOX = (48.85, 55.55, 49.45, 56.0)
 
 
-def collect(refresh=False):
-    raw = ROOT / "data/raw"
+def collect(refresh=False, scene_id=None, output_dir=None):
+    pinned = json.loads((ROOT / "data/provenance/scene.json").read_text(encoding="utf-8"))
+    wanted = scene_id or pinned["id"]
+    raw = Path(output_dir) if output_dir else ROOT / "data/raw"
     raw.mkdir(parents=True, exist_ok=True)
     bands = ["red", "nir08", "lwir11", "qa_pixel", "qa_radsat"]
     if not refresh and (raw / "scene.json").exists() and all((raw / f"{b}.tif").exists() for b in bands):
         cached = json.loads((raw / "scene.json").read_text(encoding="utf-8"))
+        if cached["id"] != wanted:
+            raise ValueError("Cache contains a different scene; choose another output directory")
         print("Using cached scene", cached["id"])
         return cached["id"]
-    response = requests.post(
-        "https://planetarycomputer.microsoft.com/api/stac/v1/search",
-        json={
-            "collections": ["landsat-c2-l2"],
-            "bbox": BBOX,
-            "datetime": "2025-06-01T00:00:00Z/2025-08-31T23:59:59Z",
-            "limit": 100,
-        },
-        timeout=60,
-    )
-    response.raise_for_status()
-    catalog = response.json()
-    if catalog.get("links") and any(x.get("rel") == "next" for x in catalog["links"]):
-        raise RuntimeError("Catalog is paginated; narrow the search before selecting a scene")
-    candidates = [x for x in catalog["features"] if "lwir11" in x["assets"]]
-    scene = min(candidates, key=lambda x: (x["properties"].get("eo:cloud_cover", 100), x["id"]))
+    if wanted == pinned["id"]:
+        scene = pinned
+    else:
+        response = requests.get(
+            "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/" + wanted,
+            timeout=60,
+        )
+        response.raise_for_status()
+        scene = response.json()
+    if not all(band in scene.get("assets", {}) for band in bands):
+        raise ValueError("Scene lacks required SR/ST/QA assets")
+    # A missing marker makes interrupted downloads visibly incomplete.
+    (raw / "scene.json").unlink(missing_ok=True)
     print(scene["id"], flush=True)
     for band in ["red", "nir08", "lwir11", "qa_pixel", "qa_radsat"]:
         url = scene["assets"][band]["href"]
@@ -61,11 +63,13 @@ def collect(refresh=False):
                     dst.write(values, 1)
         print(band, values.shape, flush=True)
     (raw / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, indent=2), encoding="utf-8")
-    provenance = ROOT / "data/provenance"
-    provenance.mkdir(parents=True, exist_ok=True)
-    (provenance / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, indent=2), encoding="utf-8")
     return scene["id"]
 
 
 if __name__ == "__main__":
-    collect()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scene-id", help="Default: exact scene pinned in provenance/scene.json")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--refresh", action="store_true")
+    args = parser.parse_args()
+    collect(args.refresh, args.scene_id, args.output_dir)

@@ -24,14 +24,18 @@ sys.path.insert(0, str(ROOT / "src"))
 from ndvi import clear_land, ndvi, priority_mask, temperature_c  # noqa: E402
 
 
-def analyze():
-    processed = ROOT / "data/processed"
+def analyze(root=ROOT):
+    root = Path(root)
+    scene = json.loads((root / "data/raw/scene.json").read_text(encoding="utf-8"))
+    scene_date = scene["properties"]["datetime"][:10]
+    satellite = scene["properties"].get("platform", "Landsat")
+    processed = root / "data/processed"
     boundary = gpd.read_file(processed / "boundary.gpkg")
     districts = gpd.read_file(processed / "districts.gpkg")
     districts.geometry = districts.geometry.intersection(boundary.geometry.iloc[0])
     bands = {}
     for name in ["red", "nir08", "lwir11", "qa_pixel", "qa_radsat"]:
-        with rasterio.open(ROOT / f"data/raw/{name}.tif") as src:
+        with rasterio.open(root / f"data/raw/{name}.tif") as src:
             bands[name] = src.read(1)
             if name == "red":
                 profile = src.profile.copy()
@@ -85,7 +89,7 @@ def analyze():
     zones["zone_id"] = range(1, len(zones) + 1)
     zones.to_crs(4326).to_file(processed / "priority_zones.gpkg", driver="GPKG")
     zones.to_crs(4326).to_file(processed / "priority_zones.geojson", driver="GeoJSON")
-    img = ROOT / "docs/img"
+    img = root / "docs/img"
     img.mkdir(exist_ok=True)
     for name, values, cmap, limits, label in [
         ("ndvi", vegetation, "YlGn", (0, 1), "NDVI"),
@@ -102,7 +106,7 @@ def analyze():
         )
         districts.to_crs(crs).boundary.plot(ax=ax, color="#243746", linewidth=0.6)
         fig.colorbar(im, ax=ax, label=label, shrink=0.7)
-        ax.set_title("Kazan | Landsat 9 | 2025-07-08")
+        ax.set_title(f"Kazan | {satellite} | {scene_date}")
         ax.set_axis_off()
         fig.text(0.1, 0.03, "USGS Landsat; OSM contributors (ODbL) | White: water/cloud/no data", fontsize=9)
         fig.savefig(img / f"{name}.png", dpi=160, bbox_inches="tight")
@@ -115,8 +119,8 @@ def analyze():
     )
     west, south, east, north = transform_bounds(crs, "EPSG:4326", *source_bounds, densify_pts=21)
     for title, values, cmap, low, high in [
-        ("NDVI · 08.07.2025", vegetation, "YlGn", 0, 1),
-        ("LST °C · 08.07.2025", temperature, "inferno", 20, 50),
+        (f"NDVI · {scene_date}", vegetation, "YlGn", 0, 1),
+        (f"LST °C · {scene_date}", temperature, "inferno", 20, 50),
     ]:
         dest = np.full((height, width), np.nan, dtype="float32")
         reproject(
@@ -150,15 +154,17 @@ def analyze():
     ).add_to(map_)
     folium.LayerControl().add_to(map_)
     banner = """<div style="position:fixed;top:10px;left:60px;z-index:9999;background:white;
-    padding:12px;max-width:440px">Казань · Landsat 9 · 08.07.2025<br>
+    padding:12px;max-width:440px">Казань · SCENE_PLATFORM · SCENE_DATE<br>
     Кандидаты: NDVI &lt; 0.3, LST ≥ P75. Не план посадок и не температура воздуха.
     <br>NDVI: жёлтый 0 → зелёный 1; LST: тёмный 20 → жёлтый 50°C.
     <br>© участники OpenStreetMap · USGS Landsat</div>"""
-    map_.get_root().html.add_child(folium.Element(banner))
-    (ROOT / "docs/maps").mkdir(exist_ok=True)
-    map_.save(str(ROOT / "docs/maps/kazan.html"))
+    map_.get_root().html.add_child(
+        folium.Element(banner.replace("SCENE_PLATFORM", satellite).replace("SCENE_DATE", scene_date))
+    )
+    (root / "docs/maps").mkdir(exist_ok=True)
+    map_.save(str(root / "docs/maps/kazan.html"))
     summary = {
-        "scene_id": "LC09_L2SP_171021_20250708_02_T1",
+        "scene_id": scene["id"],
         "threshold_lst_c": threshold,
         "city_pixels": int(inside.sum()),
         "valid_land_pixels": int(valid.sum()),

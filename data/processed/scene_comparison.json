@@ -1,0 +1,90 @@
+{
+  "scene_id": "LC09_L2SP_171021_20250606_02_T1",
+  "threshold_lst_c": 30.658961840000018,
+  "city_pixels": 660274,
+  "valid_land_pixels": 608500,
+  "valid_fraction_of_city": 0.921587098689332,
+  "priority_land_km2": 35.6058,
+  "zones": 10,
+  "correlation_ndvi_lst": -0.5903196056166116,
+  "districts": [
+    {
+      "osm_id": 2133461,
+      "name": "Авиастроительный район",
+      "total_pixels": 73624,
+      "valid_pixels": 73608,
+      "valid_fraction": 0.9997826795610127,
+      "mean_ndvi": 0.6145243192399038,
+      "mean_lst_c": 28.347317691349872,
+      "priority_km2": 4.2984
+    },
+    {
+      "osm_id": 2133462,
+      "name": "Вахитовский район",
+      "total_pixels": 30387,
+      "valid_pixels": 20546,
+      "valid_fraction": 0.6761444038569125,
+      "mean_ndvi": 0.41823320183545354,
+      "mean_lst_c": 31.454104320256032,
+      "priority_km2": 5.1597
+    },
+    {
+      "osm_id": 2133463,
+      "name": "Кировский район",
+      "total_pixels": 119772,
+      "valid_pixels": 108887,
+      "valid_fraction": 0.9091189927528972,
+      "mean_ndvi": 0.5911576275495245,
+      "mean_lst_c": 25.04367775778874,
+      "priority_km2": 3.15
+    },
+    {
+      "osm_id": 2133464,
+      "name": "Московский район",
+      "total_pixels": 42508,
+      "valid_pixels": 41857,
+      "valid_fraction": 0.984685235720335,
+      "mean_ndvi": 0.5868417112047081,
+      "mean_lst_c": 28.643083185195803,
+      "priority_km2": 4.4163
+    },
+    {
+      "osm_id": 2133465,
+      "name": "Ново-Савиновский район",
+      "total_pixels": 22658,
+      "valid_pixels": 20680,
+      "valid_fraction": 0.9127019154382559,
+      "mean_ndvi": 0.4436078408355394,
+      "mean_lst_c": 31.52302489989267,
+      "priority_km2": 3.6189
+    },
+    {
+      "osm_id": 2133466,
+      "name": "Приволжский район",
+      "total_pixels": 195357,
+      "valid_pixels": 167087,
+      "valid_fraction": 0.8552905705963953,
+      "mean_ndvi": 0.6406434432161169,
+      "mean_lst_c": 27.630690895097178,
+      "priority_km2": 7.3089
+    },
+    {
+      "osm_id": 2133467,
+      "name": "Советский район",
+      "total_pixels": 175340,
+      "valid_pixels": 175208,
+      "valid_fraction": 0.9992471769134254,
+      "mean_ndvi": 0.6285242616351083,
+      "mean_lst_c": 28.106799044855393,
+      "priority_km2": 7.6536
+    }
+  ],
+  "comparison": {
+    "baseline_scene_id": "LC09_L2SP_171021_20250708_02_T1",
+    "common_valid_pixels": 590770,
+    "priority_intersection_pixels": 35134,
+    "priority_union_pixels": 49599,
+    "priority_jaccard_on_common_support": 0.7083610556664449,
+    "method": "Each scene uses its own P75; nearest-neighbour alignment; common valid support only"
+  }
+}

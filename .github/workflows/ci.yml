@@ -25,6 +25,8 @@ jobs:
         run: ruff check src tests scripts
       - name: Автотесты (pytest)
         run: pytest -q
+      - name: Проверка состояния ноутбуков (включая execution_count)
+        run: python scripts/check_notebooks.py
       - name: Проверка данных в data/processed
         run: python scripts/validate_data.py
       - name: Ноутбуки сохранены без вывода
