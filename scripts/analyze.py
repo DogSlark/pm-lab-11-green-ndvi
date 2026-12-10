@@ -156,6 +156,7 @@ def analyze(root=ROOT):
     banner = """<div style="position:fixed;top:10px;left:60px;z-index:9999;background:white;
     padding:12px;max-width:440px">Казань · SCENE_PLATFORM · SCENE_DATE<br>
     Кандидаты: NDVI &lt; 0.3, LST ≥ P75. Не план посадок и не температура воздуха.
+    <br>Тепловой канал: исходно 100 м; сетка продукта 30 м.
     <br>NDVI: жёлтый 0 → зелёный 1; LST: тёмный 20 → жёлтый 50°C.
     <br>© участники OpenStreetMap · USGS Landsat</div>"""
     map_.get_root().html.add_child(

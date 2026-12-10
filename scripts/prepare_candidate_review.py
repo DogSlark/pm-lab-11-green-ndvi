@@ -15,9 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 def prepare():
     output = ROOT / "data/processed/candidate_review_30.csv"
     if output.exists():
-        existing = pd.read_csv(output).fillna("")
+        existing = pd.read_csv(output, dtype=str, keep_default_na=False)
         reviewed = existing["review_status"].ne("pending").any()
-        if reviewed or existing["reviewer"].ne("").any():
+        human_fields = [
+            "land_use",
+            "suitable_for_field_assessment",
+            "evidence_url",
+            "imagery_date",
+            "reviewer",
+            "review_date",
+            "comment",
+        ]
+        edited = existing.reindex(columns=human_fields, fill_value="").ne("").any().any()
+        if reviewed or edited:
             raise ValueError("Refusing to overwrite human review; preserve it in a separate version")
     with rasterio.open(ROOT / "data/processed/ndvi.tif") as src:
         vegetation = src.read(1, masked=True).filled(np.nan)

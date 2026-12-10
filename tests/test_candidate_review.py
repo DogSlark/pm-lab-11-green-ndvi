@@ -11,11 +11,18 @@ review = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(review)
 
 
-def test_sampling_never_overwrites_a_human_review(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "row",
+    [
+        {"review_status": "reviewed", "reviewer": "analyst"},
+        {"review_status": "pending", "reviewer": "", "land_use": "roof"},
+    ],
+)
+def test_sampling_never_overwrites_a_human_review(tmp_path, monkeypatch, row):
     monkeypatch.setattr(review, "ROOT", tmp_path)
     output = tmp_path / "data/processed/candidate_review_30.csv"
     output.parent.mkdir(parents=True)
-    pd.DataFrame([{"review_status": "reviewed", "reviewer": "analyst"}]).to_csv(output, index=False)
+    pd.DataFrame([row]).to_csv(output, index=False)
     before = output.read_bytes()
     with pytest.raises(ValueError, match="overwrite human review"):
         review.prepare()
