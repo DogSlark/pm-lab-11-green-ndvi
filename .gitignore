@@ -4,6 +4,8 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
 
 # Данные большого объёма в репозиторий не коммитим
 data/raw/
@@ -11,6 +13,7 @@ data/raw/
 *.tiff
 *.zip
 *.pbf
+!data/processed/*.tif
 
 # Системные файлы
 .DS_Store

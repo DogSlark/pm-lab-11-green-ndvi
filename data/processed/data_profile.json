@@ -1,0 +1,323 @@
+{
+  "scope": "Full file extents; city-mask coverage is reported separately",
+  "vectors": {
+    "boundary.gpkg": {
+      "rows": 1,
+      "crs": "EPSG:4326",
+      "bounds": [
+        48.8205846,
+        55.6031357,
+        49.3812469,
+        55.930739
+      ],
+      "null_geometry": 0,
+      "empty_geometry": 0,
+      "invalid_geometry": 0,
+      "duplicate_geometry": 0,
+      "fields": {
+        "osm_id": {
+          "dtype": "int64",
+          "nulls": 0,
+          "distinct": 1
+        },
+        "name": {
+          "dtype": "str",
+          "nulls": 0,
+          "distinct": 1
+        }
+      }
+    },
+    "district_metrics.gpkg": {
+      "rows": 7,
+      "crs": "EPSG:4326",
+      "bounds": [
+        48.8205846,
+        55.6031357,
+        49.3812469,
+        55.930739
+      ],
+      "null_geometry": 0,
+      "empty_geometry": 0,
+      "invalid_geometry": 0,
+      "duplicate_geometry": 0,
+      "fields": {
+        "osm_id": {
+          "dtype": "int64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "name": {
+          "dtype": "str",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "total_pixels": {
+          "dtype": "int64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "valid_pixels": {
+          "dtype": "int64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "valid_fraction": {
+          "dtype": "float64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "mean_ndvi": {
+          "dtype": "float64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "mean_lst_c": {
+          "dtype": "float64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "priority_km2": {
+          "dtype": "float64",
+          "nulls": 0,
+          "distinct": 7
+        }
+      }
+    },
+    "districts.gpkg": {
+      "rows": 7,
+      "crs": "EPSG:4326",
+      "bounds": [
+        48.8205846,
+        55.6031357,
+        49.3812469,
+        55.9382194
+      ],
+      "null_geometry": 0,
+      "empty_geometry": 0,
+      "invalid_geometry": 0,
+      "duplicate_geometry": 0,
+      "fields": {
+        "osm_id": {
+          "dtype": "int64",
+          "nulls": 0,
+          "distinct": 7
+        },
+        "name": {
+          "dtype": "str",
+          "nulls": 0,
+          "distinct": 7
+        }
+      }
+    },
+    "priority_zones.gpkg": {
+      "rows": 10,
+      "crs": "EPSG:4326",
+      "bounds": [
+        49.0163250525062,
+        55.72596980695449,
+        49.22612028422227,
+        55.87451795223236
+      ],
+      "null_geometry": 0,
+      "empty_geometry": 0,
+      "invalid_geometry": 0,
+      "duplicate_geometry": 0,
+      "fields": {
+        "area_ha": {
+          "dtype": "float64",
+          "nulls": 0,
+          "distinct": 10
+        },
+        "zone_id": {
+          "dtype": "int64",
+          "nulls": 0,
+          "distinct": 10
+        }
+      }
+    }
+  },
+  "rasters": {
+    "data/raw/lwir11.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": 0.0,
+      "total": 2212197,
+      "masked": 4403,
+      "finite": 2207794,
+      "minimum": 41659.0,
+      "maximum": 52193.0,
+      "mean": 44934.57954093543
+    },
+    "data/raw/nir08.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": 0.0,
+      "total": 2212197,
+      "masked": 0,
+      "finite": 2212197,
+      "minimum": 6764.0,
+      "maximum": 60051.0,
+      "mean": 17618.974144255688
+    },
+    "data/raw/qa_pixel.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": null,
+      "total": 2212197,
+      "masked": 0,
+      "finite": 2212197,
+      "minimum": 21762.0,
+      "maximum": 54596.0,
+      "mean": 21837.38596426991
+    },
+    "data/raw/qa_radsat.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": null,
+      "total": 2212197,
+      "masked": 0,
+      "finite": 2212197,
+      "minimum": 0.0,
+      "maximum": 124.0,
+      "mean": 0.0015080031299201653
+    },
+    "data/raw/red.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": 0.0,
+      "total": 2212197,
+      "masked": 0,
+      "finite": 2212197,
+      "minimum": 491.0,
+      "maximum": 49051.0,
+      "mean": 8862.965652697296
+    },
+    "data/processed/ndvi.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": -9999.0,
+      "total": 2212197,
+      "masked": 1617429,
+      "finite": 594768,
+      "minimum": -0.19489943981170654,
+      "maximum": 0.9904181957244873,
+      "mean": 0.6519173979759216
+    },
+    "data/processed/temperature.tif": {
+      "shape": [
+        1703,
+        1299
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32639",
+      "transform": [
+        30.0,
+        0.0,
+        364365.0,
+        0.0,
+        -30.0,
+        6208185.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata": -9999.0,
+      "total": 2212197,
+      "masked": 1617429,
+      "finite": 594768,
+      "minimum": 22.17201805114746,
+      "maximum": 54.24671936035156,
+      "mean": 31.828699111938477
+    }
+  }
+}
