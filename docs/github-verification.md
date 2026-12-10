@@ -17,3 +17,6 @@
 API rulesets подтвердил Active protect-main для refs/heads/main: запрет удаления/force-push, один approval, пустой bypass. В этом правиле отсутствуют required_status_checks/quality и required_linear_history; dismiss_stale_reviews_on_push=false, required_review_thread_resolution=false. Снимок конфигурации: data/provenance/main-rules-2026-12-10.json. Проверка branches/main/protection запрещена текущему коннектору (403); отсутствие отдельного classic protection не утверждается.
 
 Встроенный браузер не авторизован; открытая сессия Opera не имеет доступа к приватной доске (404). Настройки Projects не выдаются за проверенные сегодня. Для завершения см. team-next-steps.md. Правила безопасности не ослаблялись; main и теги не изменялись.
+
+## CI последней технической версии
+Коммит f86ae164d166a8d2de8203e94070b7735040aefb: [quality — успешно](https://github.com/DogSlark/pm-lab-11-green-ndvi/actions/runs/48593327527/job/149319004956), 21 pytest-тест; все информационные lab-check также успешны. Независимое review по-прежнему ожидается. Последующая правка инструкции не изменяет расчётный код.
