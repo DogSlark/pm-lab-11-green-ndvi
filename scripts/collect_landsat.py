@@ -19,6 +19,8 @@ def collect(refresh=False, scene_id=None, output_dir=None):
     pinned = json.loads((ROOT / "data/provenance/scene.json").read_text(encoding="utf-8"))
     wanted = scene_id or pinned["id"]
     raw = Path(output_dir) if output_dir else ROOT / "data/raw"
+    if wanted != pinned["id"] and raw.resolve() == (ROOT / "data/raw").resolve():
+        raise ValueError("A different scene requires a separate --output-dir; the main cache is protected")
     raw.mkdir(parents=True, exist_ok=True)
     bands = ["red", "nir08", "lwir11", "qa_pixel", "qa_radsat"]
     if not refresh and (raw / "scene.json").exists() and all((raw / f"{b}.tif").exists() for b in bands):
