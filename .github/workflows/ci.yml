@@ -29,6 +29,8 @@ jobs:
         run: python scripts/check_notebooks.py
       - name: Проверка данных в data/processed
         run: python scripts/validate_data.py
+      - name: Согласованность плана, бюджета, RACI и выборки
+        run: python scripts/check_submission.py
       - name: Ноутбуки сохранены без вывода
         run: |
           status=0

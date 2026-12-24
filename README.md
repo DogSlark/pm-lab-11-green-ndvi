@@ -1,4 +1,6 @@
 # Green-NDVI: озеленение и тепловые острова Казани
+
+**[Материалы и оставшиеся шаги для сдачи ЛР1–4](docs/submission.md)** · [Проверка 24.12.2026](docs/completion-audit.md)
 Вариант11 · Казань. Анализ реального Landsat9 от08.07.2025: NDVI, температура поверхности и зоны для дальнейшего обследования.
 
 ![ci](https://github.com/DogSlark/pm-lab-11-green-ndvi/actions/workflows/ci.yml/badge.svg)
@@ -20,10 +22,10 @@
 ## Лабораторные
 | ЛР | Материалы | Состояние |
 |---|---|---|
-|1|[Устав](docs/charter.md), [договор](docs/team-agreement.md), [бизнес-кейс](docs/business-case.md), [RACI](docs/stakeholders.md)|Есть релиз v0.1-initiation; ранее выявленные замечания остаются|
+|1|[Устав](docs/charter.md), [договор](docs/team-agreement.md), [бизнес-кейс](docs/business-case.md), [RACI](docs/stakeholders.md)|Доработка #74 в main; интервью и защита ещё не проведены|
 |2|[Требования](docs/requirements.md), [WBS](docs/wbs.md), [DoR/DoD](docs/definition-of-done.md), [данные](docs/data-quality.md)|Подготовлено для review; решения заказчика ожидаются|
 |3|[Оценки](docs/estimation.md), [план](docs/schedule.md), [бюджет](docs/budget.md), [коммуникации](docs/communication-plan.md), [Sprint1](docs/sprint-1.md)|Проект baseline; календарь и оценки командой не утверждены|
-|4|[Риски](docs/risk-register.md), [качество](docs/quality-plan.md), [правила](CONTRIBUTING.md), [статус](docs/status-report-1.md)|Код и локальная проверка подготовлены; обзор/ревью и завершение спринта ожидаются|
+|4|[Риски](docs/risk-register.md), [качество](docs/quality-plan.md), [правила](CONTRIBUTING.md), [статус](docs/status-report-1.md)|Код и CI проверены; приёмка, обзор и ретроспектива ещё нужны|
 В начале ЛР запускать Actions→Bootstrap с номером2/3/4. Формальные релизы v0.2-scope/v0.3-plan/v0.4 выпускать после выполнения критериев и человеческого ревью. Подготовленные документы не означают, что встречи проведены или проект принят.
 
 ## Ограничения
