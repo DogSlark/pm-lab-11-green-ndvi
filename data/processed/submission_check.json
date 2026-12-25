@@ -1,0 +1,136 @@
+{
+  "scope": "Internal consistency only; no human review, meeting or sponsor acceptance inferred",
+  "passed": true,
+  "checks": [
+    {
+      "check": "WBS hours and base budget",
+      "passed": true
+    },
+    {
+      "check": "Budget reserves",
+      "passed": true
+    },
+    {
+      "check": "NPV",
+      "passed": true
+    },
+    {
+      "check": "TCO",
+      "passed": true
+    },
+    {
+      "check": "ROI and payback",
+      "passed": true
+    },
+    {
+      "check": "Break-even benefit",
+      "passed": true
+    },
+    {
+      "check": "cpm: durations, dependencies, floats",
+      "passed": true
+    },
+    {
+      "check": "levelled: durations, dependencies, floats",
+      "passed": true
+    },
+    {
+      "check": "CPM and resource durations",
+      "passed": true
+    },
+    {
+      "check": "No resource overlap after levelling",
+      "passed": true
+    },
+    {
+      "check": "Gantt agrees with inclusive finish dates",
+      "passed": true
+    },
+    {
+      "check": "Sprint hours and costs",
+      "passed": true
+    },
+    {
+      "check": "Sprint costs equal base",
+      "passed": true
+    },
+    {
+      "check": "Cumulative sprint budget",
+      "passed": true
+    },
+    {
+      "check": "Resource table totals and capacity",
+      "passed": true
+    },
+    {
+      "check": "RACI: one A and at least one R per activity",
+      "passed": true
+    },
+    {
+      "check": "Original sample: 30 unique points",
+      "passed": true
+    },
+    {
+      "check": "Sample strata: 15/15",
+      "passed": true
+    },
+    {
+      "check": "AI observations preserve original coordinates and IDs",
+      "passed": true
+    },
+    {
+      "check": "Three supplemental probes kept separate",
+      "passed": true
+    },
+    {
+      "check": "All ten clusters represented",
+      "passed": true
+    },
+    {
+      "check": "Point evidence and source dates present",
+      "passed": true
+    },
+    {
+      "check": "Second assessment preserves source rows and observations",
+      "passed": true
+    },
+    {
+      "check": "Second assessment has explicit assessor, date and valid decisions",
+      "passed": true
+    },
+    {
+      "check": "Second assessment narrative agrees with original-sample counts",
+      "passed": true
+    },
+    {
+      "check": "Five notebooks saved without outputs or execution counts",
+      "passed": true
+    }
+  ],
+  "human_confirmation_rows": {
+    "pending": 33
+  },
+  "second_assessment": {
+    "assessors": [
+      "Codex (AI)"
+    ],
+    "groups": {
+      "center_6km": {
+        "total": 15,
+        "exclude": 10,
+        "uncertain": 4,
+        "field_check": 1
+      },
+      "outer": {
+        "total": 15,
+        "exclude": 10,
+        "uncertain": 5,
+        "field_check": 0
+      }
+    },
+    "supplements_excluded_from_group_rates": true,
+    "human_confirmation_rows": {
+      "pending": 33
+    }
+  }
+}
