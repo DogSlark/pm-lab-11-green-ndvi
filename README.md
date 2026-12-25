@@ -1,38 +1,45 @@
-# pm-lab-11-green-ndvi
+# Green-NDVI: озеленение и тепловые острова Казани
 
-**Проект:** анализ озеленения города и тепловых островов на основе NDVI.
-**Цель:** выделить по NDVI и температуре поверхности кандидатов для обследования перед озеленением Казани.
+**[Материалы и оставшиеся шаги для сдачи ЛР1–4](docs/submission.md)** · [Проверка 24.12.2026](docs/completion-audit.md)
+Вариант11 · Казань. Анализ реального Landsat9 от08.07.2025: NDVI, температура поверхности и зоны для дальнейшего обследования.
 
-**Вариант:** 11 · **Город:** Казань
+![ci](https://github.com/DogSlark/pm-lab-11-green-ndvi/actions/workflows/ci.yml/badge.svg)
 
 ## Команда
+| Участник | GitHub | ЛР1 | ЛР2 (предложение) | ЛР3 (предложение) | ЛР4 (предложение) |
+|---|---|---|---|---|---|
+| Юрий | @DogSlark | Менеджер | Данные/платформа | Аналитик | Менеджер |
+| Айбулат | @xacker69 | Аналитик | Менеджер/владелец продукта | Данные | Аналитика/качество |
+| Марис | @SpoNNN | Технический организатор | Геоаналитик | Менеджер | Интерфейс/риски |
+Ротация требует подтверждения команды. Другие участники в команду не добавлены.
 
-| Участник | Роль в ЛР 1 | GitHub |
+## Результаты
+- [Качество и измеренные результаты](docs/data-quality.md), [CSV районов](data/processed/district_statistics.csv).
+- [NDVI](docs/img/ndvi.png), [температура](docs/img/temperature.png), [интерактивная HTML-карта](docs/maps/kazan.html) (скачать и открыть).
+- [Инструкция воспроизведения](data/README.md), [источники](data/sources.md).
+- [Доска](https://github.com/users/DogSlark/projects/1/views/1).
+
+## Лабораторные
+| ЛР | Материалы | Состояние |
 |---|---|---|
-| Юрий | Менеджер проекта | @DogSlark |
-| Айбулат | Аналитик предметной области | @xacker69 |
-| Марис | Технический организатор | @SpoNNN |
+|1|[Устав](docs/charter.md), [договор](docs/team-agreement.md), [бизнес-кейс](docs/business-case.md), [RACI](docs/stakeholders.md)|Доработка #74 в main; интервью и защита ещё не проведены|
+|2|[Требования](docs/requirements.md), [WBS](docs/wbs.md), [DoR/DoD](docs/definition-of-done.md), [данные](docs/data-quality.md)|Подготовлено для review; решения заказчика ожидаются|
+|3|[Оценки](docs/estimation.md), [план](docs/schedule.md), [бюджет](docs/budget.md), [коммуникации](docs/communication-plan.md), [Sprint1](docs/sprint-1.md)|Проект baseline; календарь и оценки командой не утверждены|
+|4|[Риски](docs/risk-register.md), [качество](docs/quality-plan.md), [правила](CONTRIBUTING.md), [статус](docs/status-report-1.md)|Код и CI проверены; приёмка, обзор и ретроспектива ещё нужны|
+В начале ЛР запускать Actions→Bootstrap с номером2/3/4. Формальные релизы v0.2-scope/v0.3-plan/v0.4 выпускать после выполнения критериев и человеческого ревью. Подготовленные документы не означают, что встречи проведены или проект принят.
 
-## Документы
+## Ограничения
+LST — температура поверхности в момент пролёта, не воздуха. NDVI–LST не доказывает эффект новых посадок. Десять кластеров ещё не проверены на пригодность для озеленения. Тепловой канал100м пересэмплирован на30м. Календарные даты плана сценарные, праздники требуют уточнения.
+© [участники OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL; USGS Landsat9 Collection2 L2. Производные OSM-слои — ODbL.
 
-- [Командный договор](docs/team-agreement.md)
-- [Бизнес-обоснование](docs/business-case.md) · [PDF](docs/defense/business-case-lab1.pdf)
-- [Устав проекта](docs/charter.md)
-- [Стейкхолдеры](docs/stakeholders.md)
-- [ADR-001: жизненный цикл](docs/adr/ADR-001-lifecycle.md)
-- [Использование ИИ](docs/ai-usage.md)
+## С чего продолжить команде
+- [Пошаговые действия Юрия, Айбулата и Мариса](docs/team-next-steps.md)
+- [Состояние всех задач ЛР1–4](docs/labs-1-4-progress.md)
+- [Журнал ИИ](docs/ai-usage.md)
+- [Резюме Go/No-Go ЛР1](docs/go-no-go.md), [презентация](docs/defense/lab1-defense.pptx)
+- [Таблица независимой проверки 30 точек](data/processed/candidate_review_30.csv)
 
-## Доска проекта
+Доработка 10.12.2026: исправления ЛР1 включены в этот пакет; печатный устав ЛР1 — версия инициации, актуальные изменения ЛР2–4 в docs/charter.md.
 
-https://github.com/users/DogSlark/projects/1/views/1
-
-## ЛР1: материалы к сдаче
-
-- [Устав PDF — 4 страницы](docs/defense/charter-lab1.pdf)
-- [Резюме Go/No-Go](docs/go-no-go.md) · [PDF](docs/defense/go-no-go-lab1.pdf)
-- [Презентация PowerPoint](docs/defense/lab1-defense.pptx)
-- [Сценарий защиты на 5–7 минут](docs/defense/lab1-defense.md)
-- [Проверка по методичке и оставшиеся действия](docs/lab1-checklist.md)
-- [Исходный релиз v0.1-initiation](https://github.com/DogSlark/pm-lab-11-green-ndvi/releases/tag/v0.1-initiation)
-
-Материалы доработки датированы 10.12.2026. Сдача и решение преподавателя пока не подтверждены. ЛР5–6 ещё не открыты.
+## Помощь с независимой проверкой
+[Предварительные оценки 30 точек и 3 дополнений, источники и порядок подтверждения](docs/assistant-point-assessment.md). Для повторного расчёта одной командой см. data/README.md. Оценки ассистента и личное подтверждение участников фиксируются отдельно.

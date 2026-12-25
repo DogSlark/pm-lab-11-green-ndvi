@@ -1,0 +1,31 @@
+{
+  "baseline_commit": "19aa6fb282b79b9ed9320ca04659c2a3b788bc96",
+  "tolerance_absolute": 1e-06,
+  "districts": 7,
+  "passed": true,
+  "max_absolute_difference": {
+    "total_pixels": 0.0,
+    "valid_pixels": 0.0,
+    "valid_fraction": 0.0,
+    "mean_ndvi": 2.220446049250313e-16,
+    "mean_lst_c": 7.105427357601002e-15,
+    "priority_km2": 0.0
+  },
+  "execution": {
+    "elapsed_seconds": 15.2,
+    "python": "3.12.16",
+    "inputs": "Landsat downloaded anew; OSM boundaries reconstructed from the pinned provenance snapshots",
+    "raw_sha256": {
+      "lwir11.tif": "a9028a71c25f9e1544fefcc7e4d37cbc08dcc8540701cfe2df429f8340fe946d",
+      "nir08.tif": "11f4d9827b2caf6489890e34536c543872b30d9e5bd72074b1efe21d863adb77",
+      "qa_pixel.tif": "4f40a1f9d0ec60ca93ef5eba663f945b9626ae568d463bb6800c22d8c8c401b6",
+      "qa_radsat.tif": "9b570351414f8d8c3cb455827e52e3bf8ee6de53c0d74e3cf235083d7cf89353",
+      "red.tif": "6b224a3413eab511191d437a5ee921d02bd6a236a56b2cbbdbf42265f0a0d7be"
+    },
+    "operator": "Codex (AI), not a team member",
+    "run_date": "2026-12-21",
+    "source_commit": "52c6c005a73a294c367e87f3f4e9da0fdca9a1d1",
+    "raw_checksums_match_original": true,
+    "dependency_environment": "Existing project venv reused; calculation workspace and Landsat input files were new"
+  }
+}
