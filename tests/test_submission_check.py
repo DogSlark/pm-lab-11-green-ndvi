@@ -1,4 +1,6 @@
+import csv
 import importlib.util
+import io
 import shutil
 from pathlib import Path
 
@@ -78,12 +80,26 @@ def test_rejects_second_assessment_summary_that_disagrees_with_csv(artifact_copy
 
 def test_accepts_human_confirmation_without_changing_ai_observations(artifact_copy):
     path = artifact_copy / "data/reviews/candidate_assistant_assessment_33.csv"
-    content = path.read_text(encoding="utf-8").replace(
-        "pending,,,,Codex (AI)",
-        "confirmed,synthetic-reviewer,2026-12-25,synthetic-test,Codex (AI)",
-        1,
+    reader = csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))
+    fieldnames = reader.fieldnames
+    records = list(reader)
+    for record in records:
+        record.update(
+            human_confirmation="pending",
+            human_reviewer="",
+            human_review_date="",
+            human_comment="",
+        )
+    records[0].update(
+        human_confirmation="confirmed",
+        human_reviewer="synthetic-reviewer",
+        human_review_date="2026-12-25",
+        human_comment="synthetic-test",
     )
-    path.write_text(content, encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(records)
     report = submission.check(artifact_copy)
     assert report["passed"]
     assert report["second_assessment"]["human_confirmation_rows"]["confirmed"] == 1

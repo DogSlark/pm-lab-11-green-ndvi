@@ -130,7 +130,7 @@
     },
     "supplements_excluded_from_group_rates": true,
     "human_confirmation_rows": {
-      "pending": 33
+      "confirmed": 33
     }
   }
 }
