@@ -91,11 +91,46 @@
       "passed": true
     },
     {
+      "check": "Second assessment preserves source rows and observations",
+      "passed": true
+    },
+    {
+      "check": "Second assessment has explicit assessor, date and valid decisions",
+      "passed": true
+    },
+    {
+      "check": "Second assessment narrative agrees with original-sample counts",
+      "passed": true
+    },
+    {
       "check": "Five notebooks saved without outputs or execution counts",
       "passed": true
     }
   ],
   "human_confirmation_rows": {
     "pending": 33
+  },
+  "second_assessment": {
+    "assessors": [
+      "Codex (AI)"
+    ],
+    "groups": {
+      "center_6km": {
+        "total": 15,
+        "exclude": 10,
+        "uncertain": 4,
+        "field_check": 1
+      },
+      "outer": {
+        "total": 15,
+        "exclude": 10,
+        "uncertain": 5,
+        "field_check": 0
+      }
+    },
+    "supplements_excluded_from_group_rates": true,
+    "human_confirmation_rows": {
+      "confirmed": 33
+    }
   }
 }

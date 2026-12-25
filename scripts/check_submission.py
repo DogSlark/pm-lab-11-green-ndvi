@@ -147,6 +147,71 @@ def check(root=ROOT):
             for r in assisted
         ),
     )
+
+    second_path = root / "data/reviews/candidate_assistant_assessment_33.csv"
+    second_summary = None
+    if second_path.exists():
+        second = rows("data/reviews/candidate_assistant_assessment_33.csv")
+        first_by_id = {r["sample_id"]: r for r in assisted}
+        require(
+            "Second assessment preserves source rows and observations",
+            len(second) == len({r["sample_id"] for r in second}) == len(assisted)
+            and all(
+                r["sample_id"] in first_by_id
+                and all(
+                    r.get(k) == v
+                    for k, v in first_by_id[r["sample_id"]].items()
+                    if not k.startswith("human_")
+                )
+                for r in second
+            ),
+        )
+        decisions = {"exclude_at_point", "uncertain", "field_check_candidate"}
+        require(
+            "Second assessment has explicit assessor, date and valid decisions",
+            all(
+                r.get("second_assessor")
+                and r.get("second_review_date")
+                and r.get("second_observation")
+                and r.get("second_decision") in decisions
+                for r in second
+            ),
+        )
+        groups = {}
+        for stratum in ("center_6km", "outer"):
+            group = [
+                r for r in second if r["sample_kind"] == "original_random_sample" and r["stratum"] == stratum
+            ]
+            counts = Counter(r["second_decision"] for r in group)
+            groups[stratum] = {
+                "total": len(group),
+                "exclude": counts["exclude_at_point"],
+                "uncertain": counts["uncertain"],
+                "field_check": counts["field_check_candidate"],
+            }
+        narrative = read("docs/review-52-73.md")
+        matches = re.findall(
+            r"\|\s*(В радиусе 6 км|Вне радиуса)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|",
+            narrative,
+        )
+        labels = {"В радиусе 6 км": "center_6km", "Вне радиуса": "outer"}
+        require(
+            "Second assessment narrative agrees with original-sample counts",
+            len(matches) == 2
+            and all(
+                groups[labels[label]]["total"] == 15
+                and tuple(map(int, (excluded, uncertain, visit)))
+                == tuple(groups[labels[label]][k] for k in ("exclude", "uncertain", "field_check"))
+                for label, excluded, uncertain, visit in matches
+            ),
+        )
+        second_summary = {
+            "assessors": sorted({r["second_assessor"] for r in second}),
+            "groups": groups,
+            "supplements_excluded_from_group_rates": True,
+            "human_confirmation_rows": dict(Counter(r["human_confirmation"] for r in second)),
+        }
+
     notebooks = [json.loads(p.read_text(encoding="utf-8")) for p in (root / "notebooks").glob("*.ipynb")]
     require(
         "Five notebooks saved without outputs or execution counts",
@@ -163,6 +228,7 @@ def check(root=ROOT):
         "passed": all(r["passed"] for r in results),
         "checks": results,
         "human_confirmation_rows": dict(Counter(r["human_confirmation"] for r in assisted)),
+        "second_assessment": second_summary,
     }
     return report
 
